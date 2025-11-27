@@ -1,0 +1,872 @@
+/* Variables et reset */
+:root {
+    --orange-primary: #FF6B35;
+    --orange-secondary: #FF8C42;
+    --orange-light: #FFA95E;
+    --orange-very-light: #FFF0E5;
+    --green-primary: #2E8B57;
+    --green-secondary: #3CB371;
+    --green-light: #7FBF7F;
+    --green-very-light: #F0FFF0;
+    --white: #ffffff;
+    --black: #1A1A1A;
+    --gray-dark: #6C757D;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.2);
+    --border-radius: 16px;
+    --border-radius-sm: 10px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Overlay de permission */
+.permission-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.permission-content {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: var(--shadow);
+}
+
+.permission-icon {
+    font-size: 48px;
+    color: var(--orange-primary);
+    margin-bottom: 20px;
+}
+
+.permission-content h3 {
+    color: var(--black);
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.permission-content p {
+    color: var(--gray-dark);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.permission-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    flex: 1;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--gray-dark);
+    border: 2px solid var(--gray-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-dark);
+    color: var(--white);
+}
+
+/* Carte */
+#map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Header overlay */
+.header-overlay {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    padding: 5px;
+    box-shadow: var(--shadow);
+}
+
+.logo-f {
+    color: var(--black);
+    background: var(--white);
+    padding: 6px 8px 6px 12px;
+    border-radius: 12px 0 0 12px;
+    border: 2px solid var(--green-light);
+    z-index: 3;
+    position: relative;
+}
+
+.logo-lex {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    padding: 6px 12px 6px 8px;
+    border-radius: 0 12px 12px 0;
+    z-index: 2;
+    position: relative;
+}
+
+.user-amount {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    padding: 8px 16px;
+    box-shadow: var(--shadow);
+}
+
+.amount {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: var(--border-radius-sm);
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Panel d'itinéraire et prix */
+.route-panel {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.route-points {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.route-point {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.point-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.point-marker.start {
+    background: var(--green-primary);
+    border: 2px solid var(--green-light);
+}
+
+.point-marker.end {
+    background: var(--orange-primary);
+    border: 2px solid var(--orange-light);
+}
+
+.point-info {
+    flex: 1;
+}
+
+.point-label {
+    font-size: 12px;
+    color: var(--gray-dark);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.point-name {
+    font-size: 14px;
+    color: var(--black);
+    font-weight: 600;
+}
+
+.route-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.price-info, .duration-info {
+    text-align: center;
+}
+
+.price-label, .duration-label {
+    font-size: 12px;
+    color: var(--gray-dark);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.price-amount {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green-primary);
+}
+
+.duration-time {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--orange-primary);
+}
+
+/* Bouton commander */
+.command-btn-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 90%;
+    max-width: 300px;
+}
+
+.command-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    color: var(--white);
+    border: none;
+    padding: 18px 24px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.command-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    background: linear-gradient(135deg, var(--orange-secondary), var(--orange-primary));
+}
+
+.command-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Panel de contrôle */
+.control-panel {
+    position: absolute;
+    right: 20px;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+}
+
+.location-btn, .menu-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 18px;
+    color: var(--green-primary);
+}
+
+.location-btn:hover, .menu-btn:hover {
+    background: var(--white);
+    transform: scale(1.1);
+}
+
+.location-btn.active {
+    background: var(--green-primary);
+    color: var(--white);
+}
+
+/* Animation du logo */
+@keyframes pulseLogo {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.logo {
+    animation: pulseLogo 3s infinite;
+}
+
+/* Style pour le marqueur de position utilisateur */
+.user-marker {
+    background: var(--green-primary);
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 3px var(--green-primary);
+    animation: pulseMarker 2s infinite;
+}
+
+@keyframes pulseMarker {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(46, 139, 87, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 139, 87, 0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .header-overlay {
+        top: 10px;
+        padding: 0 15px;
+    }
+    
+    .logo {
+        font-size: 20px;
+    }
+    
+    .route-panel {
+        bottom: 90px;
+        padding: 15px;
+    }
+    
+    .price-amount {
+        font-size: 18px;
+    }
+    
+    .duration-time {
+        font-size: 16px;
+    }
+    
+    .command-btn {
+        font-size: 16px;
+        padding: 16px 20px;
+    }
+    
+    .control-panel {
+        right: 15px;
+        bottom: 160px;
+    }
+    
+    .location-btn, .menu-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+    
+    .permission-content {
+        padding: 20px;
+        margin: 15px;
+    }
+}
+
+/* Animation d'apparition */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.route-panel {
+    animation: slideUp 0.5s ease-out;
+}
+
+/* Style pour les popups Mapbox */
+.mapboxgl-popup {
+    max-width: 200px;
+}
+
+.mapboxgl-popup-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 15px;
+}
+
+.mapboxgl-popup-close-button {
+    font-size: 16px;
+    color: var(--black);
+}
+
+/* Ajout pour gérer les noms de lieu longs */
+.point-name {
+    font-size: 14px;
+    color: var(--black);
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.3;
+}
+
+/* Ajustement responsive pour les longs noms */
+@media (max-width: 480px) {
+    .point-name {
+        font-size: 13px;
+        -webkit-line-clamp: 2;
+    }
+    
+    .route-panel {
+        bottom: 90px;
+        padding: 15px;
+    }
+}
+
+
+/* Marqueur de destination */
+.destination-marker {
+    background: #FF6B35;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 3px #FF6B35;
+    animation: pulseDestination 2s infinite;
+}
+
+@keyframes pulseDestination {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+    }
+}
+
+/* Ligne d'itinéraire orange */
+.mapboxgl-map .mapboxgl-route-line {
+    stroke: #FF6B35 !important;
+    stroke-width: 6px !important;
+}
+
+/* Animation pour le panel de prix */
+@keyframes priceUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.price-update {
+    animation: priceUpdate 0.5s ease-in-out;
+}
+
+/* Messages de statut */
+.status-message {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+    max-width: 300px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.status-message.success {
+    color: var(--green-primary);
+    border-left: 4px solid var(--green-primary);
+}
+
+.status-message.error {
+    color: #dc3545;
+    border-left: 4px solid #dc3545;
+}
+
+.status-message.loading {
+    color: var(--orange-primary);
+    border-left: 4px solid var(--orange-primary);
+}
+
+.status-message i {
+    margin-right: 8px;
+}
+
+/* Overlay de permission automatique */
+.permission-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    padding: 20px;
+}
+
+.permission-content {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    animation: popIn 0.5s ease-out;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.permission-icon {
+    font-size: 64px;
+    color: var(--orange-primary);
+    margin-bottom: 20px;
+}
+
+.permission-content h3 {
+    color: var(--black);
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.permission-content p {
+    color: var(--gray-dark);
+    margin-bottom: 25px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.permission-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 15px 30px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    flex: 1;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--gray-dark);
+    border: 2px solid var(--gray-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-dark);
+    color: var(--white);
+}
+
+/* Marqueur utilisateur PRÉCIS */
+.precise-user-marker {
+    background: #2E8B57;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 4px #2E8B57;
+    animation: pulsePrecise 3s infinite;
+    position: relative;
+}
+
+.precise-user-marker::after {
+    content: "📍";
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    font-size: 12px;
+}
+
+@keyframes pulsePrecise {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(46, 139, 87, 0.3);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 139, 87, 0);
+    }
+}
+
+/* Indicateur de précision */
+.accuracy-indicator {
+    position: absolute;
+    background: rgba(46, 139, 87, 0.2);
+    border: 2px solid #2E8B57;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+/* Marqueur chauffeur */
+.driver-marker {
+    background: #007BFF;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 4px #007BFF;
+    animation: pulseDriver 2s infinite;
+    position: relative;
+}
+
+.driver-marker::before {
+    content: "🏍️";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    font-size: 10px;
+}
+
+@keyframes pulseDriver {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+
+/* Panel info chauffeur */
+.driver-info-panel {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    animation: slideDown 0.5s ease-out;
+}
+
+.driver-header h4 {
+    margin: 0 0 15px 0;
+    color: var(--black);
+    font-size: 18px;
+    text-align: center;
+}
+
+.driver-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.driver-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #007BFF, #0056B3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.driver-info {
+    flex: 1;
+}
+
+.driver-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 4px;
+}
+
+.driver-vehicle {
+    font-size: 14px;
+    color: var(--gray-dark);
+    margin-bottom: 4px;
+}
+
+.driver-rating {
+    font-size: 14px;
+    color: #FF6B35;
+    font-weight: 600;
+}
+
+.driver-rating i {
+    margin-right: 4px;
+}
+
+/* Ligne rouge chauffeur vers utilisateur */
+.mapboxgl-map .mapboxgl-route-line-red-user {
+    stroke: #FF0000 !important;
+    stroke-width: 6px !important;
+    stroke-dasharray: 5, 5 !important;
+}
+
+/* Ligne orange utilisateur vers destination */
+.mapboxgl-map .mapboxgl-route-line-orange-user {
+    stroke: #FF6B35 !important;
+    stroke-width: 6px !important;
+}
+
+/* Bouton commande dynamique */
+.command-btn.orange {
+    background: linear-gradient(135deg, #FF6B35, #FF8C42) !important;
+}
+
+.command-btn.green {
+    background: linear-gradient(135deg, #2E8B57, #3CB371) !important;
+}
+
+/* Animation du bouton commande */
+.command-btn.pulsing {
+    animation: pulseCommand 2s infinite;
+}
+
+@keyframes pulseCommand {
+    0% {
+        box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(255, 107, 53, 0.8);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+    }
+}
+
+/* Responsive pour le panel chauffeur */
+@media (max-width: 480px) {
+    .driver-info-panel {
+        top: 70px;
+        padding: 15px;
+    }
+    
+    .driver-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    .driver-name {
+        font-size: 15px;
+    }
+    
+    .driver-vehicle, .driver-rating {
+        font-size: 13px;
+    }
+}

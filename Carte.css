@@ -1,0 +1,646 @@
+/* Variables et reset */
+:root {
+    --orange-primary: #FF6B35;
+    --orange-secondary: #FF8C42;
+    --orange-light: #FFA95E;
+    --orange-very-light: #FFF0E5;
+    --green-primary: #2E8B57;
+    --green-secondary: #3CB371;
+    --green-light: #7FBF7F;
+    --green-very-light: #F0FFF0;
+    --blue-primary: #007BFF;
+    --blue-secondary: #0056B3;
+    --blue-light: #66B2FF;
+    --blue-very-light: #E6F3FF;
+    --white: #ffffff;
+    --black: #1A1A1A;
+    --gray-light: #F8F9FA;
+    --gray-medium: #E9ECEF;
+    --gray-dark: #6C757D;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
+    --shadow-card: 0 8px 25px rgba(0, 0, 0, 0.15);
+    --border-radius: 16px;
+    --border-radius-sm: 10px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FFFE 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header */
+.wallet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.back-btn {
+    width: 44px;
+    height: 44px;
+    background: var(--white);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--black);
+    font-size: 18px;
+}
+
+.back-btn:hover {
+    background: var(--gray-light);
+    transform: translateY(-2px);
+}
+
+.wallet-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.header-placeholder {
+    width: 44px;
+}
+
+/* Carte bancaire */
+.card-section {
+    margin: 10px 0;
+}
+
+.bank-card {
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    border-radius: 20px;
+    padding: 25px;
+    color: var(--white);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.bank-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -30%;
+    width: 150px;
+    height: 150px;
+    background: rgba(46, 139, 87, 0.1);
+    border-radius: 50%;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.card-logo {
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+}
+
+.card-logo-f {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 6px 4px 8px;
+    border-radius: 8px 0 0 8px;
+}
+
+.card-logo-lex {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.3);
+    padding: 4px 8px 4px 6px;
+    border-radius: 0 8px 8px 0;
+}
+
+.card-balance {
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* QR Code - Bien visible au centre */
+.card-qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0 15px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.qr-code {
+    width: 140px;
+    height: 140px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.qr-code canvas {
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Section code promo en bas de la carte */
+.card-promo-section {
+    text-align: center;
+    margin: 10px 0 5px 0;
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-promo-section .promo-label {
+    font-size: 10px;
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.card-promo-section .promo-code-value {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--white);
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+}
+
+.card-user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-phone {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Boutons d'action */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--white);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    gap: 10px;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.action-btn i {
+    font-size: 24px;
+}
+
+.action-btn span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.recharge-btn {
+    border-color: var(--green-primary);
+    color: var(--green-primary);
+}
+
+.recharge-btn:hover {
+    background: var(--green-very-light);
+}
+
+.transfer-btn {
+    border-color: var(--blue-primary);
+    color: var(--blue-primary);
+}
+
+.transfer-btn:hover {
+    background: var(--blue-very-light);
+}
+
+/* Section code promo */
+.promo-section {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin: 10px 0;
+}
+
+.promo-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.promo-input {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius-sm);
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.promo-input:focus {
+    outline: none;
+    border-color: var(--orange-primary);
+}
+
+.promo-submit-btn {
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    width: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 18px;
+}
+
+.promo-submit-btn:hover {
+    transform: scale(1.05);
+}
+
+.promo-info {
+    font-size: 12px;
+    color: var(--gray-dark);
+    text-align: center;
+    margin: 0;
+}
+
+/* Section transactions */
+.transactions-section {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin: 10px 0;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 15px;
+}
+
+.transactions-list {
+    min-height: 100px;
+}
+
+.no-transactions {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray-dark);
+}
+
+.no-transactions i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: var(--gray-medium);
+}
+
+.no-transactions p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.no-transactions small {
+    font-size: 12px;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-card);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--gray-medium);
+}
+
+.modal-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--gray-dark);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background: var(--gray-light);
+    color: var(--black);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    border-top: 1px solid var(--gray-medium);
+}
+
+/* Options de montant */
+.amount-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.amount-option {
+    padding: 15px;
+    background: var(--gray-light);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.amount-option:hover,
+.amount-option.selected {
+    background: var(--orange-very-light);
+    border-color: var(--orange-primary);
+    color: var(--orange-primary);
+}
+
+.custom-amount {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.custom-amount input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius-sm);
+    font-size: 16px;
+    padding-right: 50px;
+}
+
+.custom-amount input:focus {
+    outline: none;
+    border-color: var(--orange-primary);
+}
+
+.currency {
+    position: absolute;
+    right: 15px;
+    color: var(--gray-dark);
+    font-weight: 600;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--black);
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius-sm);
+    font-size: 16px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--orange-primary);
+}
+
+/* Boutons */
+.btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    flex: 1;
+    background: var(--gray-light);
+    color: var(--gray-dark);
+    border: 2px solid var(--gray-medium);
+    padding: 15px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-medium);
+    color: var(--black);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .bank-card {
+        padding: 20px;
+        min-height: 240px;
+    }
+    
+    .qr-code {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .action-btn {
+        padding: 15px;
+    }
+    
+    .modal-content {
+        margin: 10px;
+    }
+}
+
+/* Animation d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bank-card, .action-buttons, .promo-section, .transactions-section {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.action-buttons {
+    animation-delay: 0.1s;
+}
+
+.promo-section {
+    animation-delay: 0.2s;
+}
+
+.transactions-section {
+    animation-delay: 0.3s;
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Livraison Rapide</title>
+    <link rel="stylesheet" href="flex.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount">0 F</div>
+                <div class="menu-icon">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main section -->
+        <section class="main-section">
+            <div class="section-title">Services</div>
+            <div class="main-buttons">
+                <div class="main-button delivery" id="coursesBtn">
+                    <i class="fas fa-motorcycle"></i>
+                    <span>COURSES</span>
+                </div>
+                <div class="main-button package">
+                    <i class="fas fa-box"></i>
+                    <span>LIVRAISON</span>
+                </div>
+                <div class="main-button market" id="marketBtn">
+                    <i class="fas fa-store"></i>
+                    <span>MARCHÉ</span>
+                </div>
+                <div class="main-button advertising" id="advertisingBtn">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>PUBLICITÉ</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destination section -->
+        <section class="destination-section">
+            <div class="section-title">Destination</div>
+            <div class="destination-btn" id="destinationBtn">
+                <span>Où allons nous ?</span>
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </section>
+
+        <!-- Search section -->
+        <section class="search-section">
+            <div class="section-title">Recherche</div>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher des endroits">
+            </div>
+        </section>
+
+        <!-- Promotion section -->
+        <section class="promotion-section">
+            <div class="section-title">Promotions</div>
+            <div class="promotion" id="promotionSection">
+                <div class="promotion-content">
+                    <div class="promotion-title">Anniversaire de garba debout — TOUTE LA JOURNÉE</div>
+                    <div class="promotion-subtitle">Venez profiter des réductions sur nos plats</div>
+                    <div class="discounts">
+                        <div class="discount">
+                            <div>Réduction à partir d'un achat de 1000F</div>
+                            <div class="discount-value">10%</div>
+                        </div>
+                        <div class="discount">
+                            <div>Réduction à partir d'un achat de 2000F</div>
+                            <div class="discount-value">20%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Menu latéral -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="add-photo-btn" id="addPhotoBtn">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <h3 id="userName">Chargement...</h3>
+                    <p id="userPhone">Chargement...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                    <span>Portefeuille</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Aide.html')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Aide et Support</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="contactSupport()">
+                    <i class="fas fa-phone"></i>
+                    <span>Nous contacter</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Confidentialite.html')">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Politique de confidentialité</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="logout-section">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay pour fermer le menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="flex.js"></script>
+</body>
+</html>

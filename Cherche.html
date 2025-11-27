@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Recherche</title>
+    <link rel="stylesheet" href="Cherche.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="search-header">
+        <div class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Où voulez-vous aller ?">
+            <div class="clear-btn" id="clearBtn">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Résultats de recherche -->
+    <div class="search-results" id="searchResults">
+        <div class="results-placeholder">
+            <i class="fas fa-map-marker-alt"></i>
+            <p>Recherchez un lieu à Bouaké</p>
+        </div>
+    </div>
+
+    <!-- Message lieu introuvable -->
+    <div class="no-results" id="noResults" style="display: none;">
+        <i class="fas fa-map-marked-alt"></i>
+        <h3>Lieu introuvable</h3>
+        <p>Le lieu recherché n'existe pas à Bouaké</p>
+    </div>
+
+    <script src="Cherche.js"></script>
+</body>
+</html>

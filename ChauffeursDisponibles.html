@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Chauffeurs Disponibles</title>
+    <link rel="stylesheet" href="ChauffeursDisponibles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <span class="logo-f">F</span>
+            <span class="logo-lex">LEX</span>
+        </div>
+        <div class="header-title">
+            <h1>Chauffeurs Disponibles</h1>
+            <p class="subtitle">Dans un rayon de 500m</p>
+        </div>
+    </div>
+
+    <!-- Section Prix -->
+    <div class="price-section">
+        <div class="price-header">
+            <i class="fas fa-money-bill-wave"></i>
+            <h3>Prix du trajet</h3>
+        </div>
+        <div class="price-controls">
+            <button class="price-btn" id="decreasePrice" disabled>
+                <i class="fas fa-minus"></i>
+            </button>
+            <div class="price-display">
+                <span id="currentPrice">0</span>
+                <span class="currency">F</span>
+            </div>
+            <button class="price-btn" id="increasePrice">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        <div class="price-info">
+            <p><span id="driversCount">0</span> chauffeurs disponibles</p>
+        </div>
+        <button class="search-driver-btn" id="searchDriverBtn">
+            <i class="fas fa-search"></i>
+            Chercher chauffeur
+        </button>
+    </div>
+
+    <!-- Recherche en cours -->
+    <div class="searching-section" id="searchingSection" style="display: none;">
+        <div class="searching-spinner">
+            <i class="fas fa-motorcycle fa-spin"></i>
+        </div>
+        <h3>Recherche de chauffeurs...</h3>
+        <p>Envoi de votre commande aux chauffeurs à proximité</p>
+    </div>
+
+    <!-- Réponses des chauffeurs -->
+    <div class="responses-section" id="responsesSection" style="display: none;">
+        <div class="section-title">Réponses des chauffeurs</div>
+        <div class="responses-list" id="responsesList">
+            <!-- Les réponses seront ajoutées ici dynamiquement -->
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-section" id="loadingSection">
+        <div class="loading-spinner">
+            <i class="fas fa-motorcycle fa-spin"></i>
+        </div>
+        <p>Recherche des chauffeurs à proximité...</p>
+    </div>
+
+    <!-- Aucun résultat -->
+    <div class="no-results" id="noResults" style="display: none;">
+        <div class="no-results-icon">
+            <i class="fas fa-user-slash"></i>
+        </div>
+        <h3>Aucun chauffeur disponible</h3>
+        <p>Aucun chauffeur n'est actuellement en ligne dans votre zone.</p>
+        <button class="btn-primary" onclick="retrySearch()">
+            <i class="fas fa-redo"></i>
+            Réessayer
+        </button>
+    </div>
+
+    <!-- Modal Proposition -->
+    <div class="modal-overlay" id="proposalModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Proposition du chauffeur</h3>
+                <button class="modal-close" onclick="closeProposalModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="proposalText">Chargement...</p>
+                <div class="proposal-actions">
+                    <button class="btn-accept" onclick="acceptProposal()">
+                        <i class="fas fa-check"></i>
+                        Accepter
+                    </button>
+                    <button class="btn-reject" onclick="rejectProposal()">
+                        <i class="fas fa-times"></i>
+                        Refuser
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="ChauffeursDisponibles.js"></script>
+</body>
+</html>

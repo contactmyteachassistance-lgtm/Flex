@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Connexion Utilisateur</title>
+    <link rel="stylesheet" href="ConnexionUser.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-logo">
+            <div class="logo-large">
+                <span class="logo-f-large">F</span>
+                <span class="logo-lex-large">LEX</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page de connexion -->
+    <div class="container" id="connexionPage" style="display: none;">
+        <!-- Header -->
+        <div class="auth-header">
+            <div class="auth-logo">
+                <span class="auth-logo-f">F</span>
+                <span class="auth-logo-lex">LEX</span>
+            </div>
+            <h1 class="auth-title">Connexion Utilisateur</h1>
+            <p class="auth-subtitle">Accédez à votre compte</p>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <form class="auth-form" id="loginForm">
+            <div class="form-group">
+                <label class="form-label" for="loginPhone">Numéro de téléphone</label>
+                <input type="tel" class="form-input" id="loginPhone" placeholder="Ex: +225 07 12 34 56 78" required>
+                <div class="error-message" id="phoneError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="loginPassword">Mot de passe</label>
+                <input type="password" class="form-input" id="loginPassword" placeholder="Votre mot de passe" required>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" class="forgot-link" onclick="showStatus('Fonctionnalité bientôt disponible', 'info')">
+                    Mot de passe oublié ?
+                </a>
+            </div>
+
+            <button type="submit" class="btn-primary" id="loginBtn">
+                <span class="btn-text">Se connecter</span>
+                <div class="btn-loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Connexion...
+                </div>
+            </button>
+        </form>
+
+        <!-- Options de connexion supplémentaires -->
+        <div class="login-options">
+            <div class="option-title">Ou connectez-vous avec</div>
+            
+            <div class="social-buttons">
+                <button type="button" class="social-btn google" onclick="showStatus('Option Google bientôt disponible', 'info')">
+                    <i class="fab fa-google"></i>
+                    Google
+                </button>
+                <button type="button" class="social-btn facebook" onclick="showStatus('Option Facebook bientôt disponible', 'info')">
+                    <i class="fab fa-facebook"></i>
+                    Facebook
+                </button>
+            </div>
+        </div>
+
+        <!-- Lien vers inscription -->
+        <div class="auth-switch">
+            <p>Pas encore de compte ?</p>
+            <button class="btn-secondary" onclick="window.location.href='Inscription.html'">
+                S'inscrire
+            </button>
+        </div>
+    </div>
+
+    <!-- Message de statut -->
+    <div class="status-message" id="statusMessage"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="ConnexionUser.js"></script>
+</body>
+</html>

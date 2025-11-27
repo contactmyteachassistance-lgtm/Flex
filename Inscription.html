@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Inscription</title>
+    <link rel="stylesheet" href="Inscription.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-logo">
+            <div class="logo-large">
+                <span class="logo-f-large">F</span>
+                <span class="logo-lex-large">LEX</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page d'inscription -->
+    <div class="container" id="inscriptionPage" style="display: none;">
+        <!-- Header -->
+        <div class="auth-header">
+            <div class="auth-logo">
+                <span class="auth-logo-f">F</span>
+                <span class="auth-logo-lex">LEX</span>
+            </div>
+            <h1 class="auth-title">Créer un compte</h1>
+            <p class="auth-subtitle">Rejoignez la communauté FLEX</p>
+        </div>
+
+        <!-- Indicateur d'étapes -->
+        <div class="step-indicator">
+            <div class="step active" id="step1"></div>
+            <div class="step" id="step2"></div>
+        </div>
+
+        <!-- Étape 1: Email et mot de passe -->
+        <form class="auth-form" id="step1Form">
+            <div class="form-group">
+                <label class="form-label" for="email">Adresse email</label>
+                <input type="email" class="form-input" id="email" required>
+                <div class="error-message" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Mot de passe</label>
+                <input type="password" class="form-input" id="password" required minlength="6">
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirmer le mot de passe</label>
+                <input type="password" class="form-input" id="confirmPassword" required>
+                <div class="error-message" id="confirmPasswordError"></div>
+            </div>
+
+            <button type="button" class="btn-primary" id="nextStepBtn">
+                Suivant
+            </button>
+        </form>
+
+        <!-- Étape 2: Informations personnelles -->
+        <form class="auth-form" id="step2Form" style="display: none;">
+            <div class="form-group">
+                <label class="form-label" for="username">Nom d'utilisateur</label>
+                <input type="text" class="form-input" id="username" required>
+                <div class="error-message" id="usernameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone1">Numéro de téléphone 1</label>
+                <input type="tel" class="form-input" id="phone1" required>
+                <div class="error-message" id="phone1Error"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone2">Numéro de téléphone 2 (Optionnel)</label>
+                <input type="tel" class="form-input" id="phone2">
+                <div class="error-message" id="phone2Error"></div>
+            </div>
+
+            <button type="button" class="btn-primary" id="registerBtn">
+                S'inscrire
+            </button>
+        </form>
+
+        <!-- Lien vers connexion -->
+        <div class="auth-switch">
+            <p>Déjà inscrit ?</p>
+            <button class="btn-secondary" onclick="window.location.href='ConnexionUser.html'">
+                Se connecter
+            </button>
+        </div>
+    </div>
+
+    <!-- Message de statut -->
+    <div class="status-message" id="statusMessage"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="Inscription.js"></script>
+</body>
+</html>

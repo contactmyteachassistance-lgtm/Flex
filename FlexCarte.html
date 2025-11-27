@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Carte</title>
+    <link rel="stylesheet" href="FlexCarte.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src='https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.css' rel='stylesheet' />
+</head>
+<body>
+    <!-- Overlay de demande de permission -->
+    <div id="permissionOverlay" class="permission-overlay">
+        <div class="permission-content">
+            <div class="permission-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>Autorisation de localisation</h3>
+            <p>FLEX a besoin de votre position pour vous offrir le meilleur service de livraison</p>
+            <div class="permission-buttons">
+                <button id="denyPermission" class="btn-secondary">Refuser</button>
+                <button id="grantPermission" class="btn-primary">Autoriser</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carte Mapbox -->
+    <div id="map"></div>
+    
+    <!-- Header overlay -->
+    <div class="header-overlay">
+        <div class="logo">
+            <span class="logo-f">F</span>
+            <span class="logo-lex">LEX</span>
+        </div>
+        <div class="user-amount">
+            <div class="amount">0 F</div>
+        </div>
+    </div>
+
+    <!-- Panel d'itinéraire et prix -->
+    <div class="route-panel">
+        <div class="route-points">
+            <div class="route-point">
+                <div class="point-marker start"></div>
+                <div class="point-info">
+                    <div class="point-label">Départ</div>
+                    <div class="point-name">Position actuelle</div>
+                </div>
+            </div>
+            <div class="route-point">
+                <div class="point-marker end"></div>
+                <div class="point-info">
+                    <div class="point-label">Arrivée</div>
+                    <div class="point-name">Campus 1</div>
+                </div>
+            </div>
+        </div>
+        <div class="route-details">
+            <div class="price-info">
+                <div class="price-label">Prix</div>
+                <div class="price-amount">200 F</div>
+            </div>
+            <div class="duration-info">
+                <div class="duration-label">Durée</div>
+                <div class="duration-time">2 min</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bouton commander -->
+    <div class="command-btn-container">
+        <button class="command-btn" id="commandBtn">
+            <i class="fas fa-motorcycle"></i>
+            COMMANDER
+        </button>
+    </div>
+    
+    <!-- Panel de contrôle -->
+    <div class="control-panel">
+        <div class="location-btn" id="locationBtn">
+            <i class="fas fa-location-arrow"></i>
+        </div>
+        <div class="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+
+    <script src="FlexCarte.js"></script>
+</body>
+</html>
